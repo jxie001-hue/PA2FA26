@@ -38,7 +38,7 @@ int main() {
 
 
 // For testing (DO NOT ALTER)
-void UnitTest() {
+void UnitTest() {asd
   cout << string(40, '-') << endl;
   cout << "UNIT TEST:\n" << string(40, '-') << endl;
   if (num_of_tests != 0)
