@@ -85,7 +85,7 @@ int main() {
 
 // CODE FUNCTION DEFINITIONS HERE
 unsigned int Factorial(unsigned int value) {
-  if (value == 0){
+  if (value == 0) {
     return 1;
   } else {
     return value * Factorial(value - 1);
@@ -102,7 +102,7 @@ unsigned int Fibonacci(unsigned int fib_value) {
 
 bool WordIsPalindrome(string word) {
   if (word.size() <= 1) {
-    return true; 
+    return true;
   } else if (word[0] != word[word.size()-1]) {
     return false;
   }
@@ -110,8 +110,8 @@ bool WordIsPalindrome(string word) {
 }
 
 string ArrayForwardsAsString(int array[], unsigned int start,
-  unsigned int size){
-    //convert array into string, seperate by space, start on specific
+  unsigned int size) {
+    // convert array into string, seperate by space, start on specific
     if (start == size) return "";
 
     stringstream ss;
@@ -120,15 +120,14 @@ string ArrayForwardsAsString(int array[], unsigned int start,
     return ss.str() + ArrayForwardsAsString(array, start+1, size);
 }
 
-string ArrayBackwardsAsString(int array[], unsigned int start, unsigned int size) {
+string ArrayBackwardsAsString(int array[], unsigned int start,
+  unsigned int size) {
   if (start >= size) return "";
 
   stringstream ss;
   ss << array[start] << " ";
 
   return ss.str() + ArrayBackwardsAsString(array, start-1, size);
-
-
 }
 
 // For testing (DO NOT ALTER)
