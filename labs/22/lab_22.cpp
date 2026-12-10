@@ -84,7 +84,17 @@ int main() {
 }
 
 // CODE FUNCTION DEFINITIONS HERE
+unsigned int Factorial(unsigned int value) {
+  if (value == 0) {
+    return 1;
+  } else {
+    return value * Factorial(value-1);
+  }
+}
 
+unsigned int Fibonacci(unsigned int fib_value) {
+  
+}
 
 // For testing (DO NOT ALTER)
 void UnitTest() {
