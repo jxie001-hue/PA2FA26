@@ -1,6 +1,6 @@
 /*
  * Name        : template.cpp
- * Author      : FILL IN
+ * Author      : Johnny Xie
  * Description : Various functions using templates. Please note you can just
  *               write the definitions in here. No need for prototypes.
  */
@@ -24,7 +24,25 @@ using std::stringstream;
  * @return string - A string containing the contents of values separated by the
  *                  specified separator character
  */
+//return something like x,x,x,x from the array
+template <typename T>
+string PrepareForDisplay(T value[], unsigned int size, char separator = ',') {
+    stringstream ss;
+    
+    ss.setf(std::ios::fixed);
+    ss.precision(2);
 
+    for (unsigned int x = 0; x < size; x++){
+        ss << value[x]; 
+
+        if (i < size-1) {
+            ss << seperator;
+        }
+    }
+
+    return ss.str();
+
+}
 
 /*
  * Function Name: HasValue
@@ -34,6 +52,14 @@ using std::stringstream;
  * @param T value_to_find - The value to search for within the array
  * @return bool - true if value is found in the array, otherwise false
  */
+template <typename T>
+bool HasValue(T values[], unsigned int size, T value_to_find) {
+
+    for (unsigned int x = 0; x < size; x++){
+        if (value[x] == value_to_find) return true;
+    }
+    return false;
+}
 
 
 /*
@@ -51,6 +77,18 @@ using std::stringstream;
  *               you can return T()
  */
 
+template <typename T>
+T ValueAt(T values[], unsigned int size, unsigned int index, bool &error) {
+
+    if (index >= size) {
+        error = true;
+        return T();
+    }
+
+    error = false;
+    return value[index];
+}
+
 
 /*
  * Function Name: Sum
@@ -60,6 +98,17 @@ using std::stringstream;
  * @param unsigned int size - The size of the array
  * @return T - The sum of the values in the array
  */
+
+ template <typename T>
+ T sum(T values[], unsigned int size) {
+    T return_value();
+
+    for (unsigned int x = 0; x < size; x++) {
+        return_value += values[x];
+    }
+    
+    return return_value;
+ }
 
 
 /*
@@ -73,3 +122,20 @@ using std::stringstream;
  * @return bool - true if the swap was successful, otherwise false
  */
 
+ template <typename T>
+ bool SwapValues(T values[], unsigned int size,
+    unsigned int index1, unsigned int index2) {
+
+        if (index1 >= size || index2 >= size){
+            return false;
+        }
+
+        T temp1(values[index1]);
+        T temp2(values[index2]);
+
+        value[index1] = temp2;
+        value[index2] = temp1;
+
+        return true;
+D
+    }
