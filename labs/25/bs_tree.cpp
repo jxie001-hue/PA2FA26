@@ -80,27 +80,27 @@ int BSTree::FindMin() {
 }
 
 bool BSTree::Remove(int value, BSTNode*& node) {
-    //finding it
+    // finding it
     if (node == nullptr) {
         return false;
     }
 
     if (value < node->GetContents()) {
         return Remove(value, node->GetLeftChild());
-    } else if(value > node->GetContents()) {
+    } else if (value > node->GetContents()) {
         return Remove(value, node->GetRightChild());
     }
 
+    // found that mf
     BSTNode* temp = node;
 
     // theres no child, only right child, only left child, and two child
     if (node->GetLeftChild() == nullptr &&
     node->GetRightChild() == nullptr) {
         node = nullptr;
-    }
-    if (node->GetLeftChild() == nullptr) {
+    } else if (node->GetLeftChild() == nullptr) {
         node = node->GetRightChild();
-    } else if(node->GetLeftChild() == nullptr) {
+    } else if (node->GetRightChild() == nullptr) {
         node = node->GetLeftChild();
     } else {
         int smallest = FindMin(node->GetRightChild());
@@ -111,11 +111,10 @@ bool BSTree::Remove(int value, BSTNode*& node) {
     delete temp;
     size_--;
     return true;
-
 }
 
 int BSTree::FindMin(BSTNode* node) const {
-    while (node->GetLeftChild() == nullptr) {
+    while (node->GetLeftChild() != nullptr) {
         node = node->GetLeftChild();
     }
 
