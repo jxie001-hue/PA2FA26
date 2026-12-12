@@ -9,7 +9,7 @@ Private Data Members:
   name_, string containing the name of the item
   value_, unsigned int containing the value of the item
 	
-Public Constructors/Destructor:
+Public Const	ructors/Destructor:
   Constructor with 2 parameters for private member variables.
     -Default arguments for name_("item") and value_(0)
   Virtual Destructor, does nothing
