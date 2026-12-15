@@ -22,31 +22,32 @@ const Money operator +(const Money& amount1, const Money& amount2) {
 
 // CLASS FUNCTION DEFINITIONS GO HERE
 
+const Money operator-(const Money& b1, const Money& b2) {
+  int temp_dollar = b1.dollars_ - b2.dollars_;
+  int temp_cent = b1.cents_ - b2.cents_;
 
-//addd shyt
-//add day shyt and convert cent to dollar
+  int total = temp_dollar * 100 + temp_cent;
 
-const Money operator +(const Money& b1, const Money& b2){
-  int temp_dollar = b1.dollars_ + b2.dollars_;
-  int temp_cent = b1.cents_ + b2.cents_;
-
-    while(temp_cent>=100){
-      temp_cent-=100;
-      temp_dollar++;
-    }
-  
-  return Money(temp_dollar,temp_cent);
+  return Money(total / 100, total % 100);
 }
 
-const Money operator-(const Money& b1, const Money& b2){
-  int temp_dollar = b1.dollars_ + b2.dollars_;
-  int temp_cent = b1.cents_ + b2.cents_;
+bool operator ==(const Money& b1, const Money& b2) {
+  return (b1.dollars_ == b2.dollars_ &&
+          b1.cents_ == b2.cents_);
+}
 
-  while(temp_cent<0){
-    temp_cent+= 100;
-    temp_dollar--;
+const Money operator -(const Money& amount) {
+  return Money(-amount.dollars_, -amount.cents_);
+}
+
+ostream& operator <<(ostream& out, const Money& amount) {
+  out << "$";
+  if (amount.dollars_ < 0 || amount.cents_ < 0) {
+    out << "-";
   }
 
-  return Money(temp_dollar,temp_cent);
-}
+  out << abs(amount.dollars_) << "."
+      << setfill('0') << setw(2) << abs(amount.cents_);
 
+  return out;
+}
